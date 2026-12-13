@@ -1,0 +1,47 @@
+/* ECHO GARDEN – styles. Created by FIRNAS */
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+html,body{height:100%;background:#03040c;overflow:hidden;font-family:'Trebuchet MS',Verdana,sans-serif;color:#dff6ff}
+
+/* 16:9 stage that always fits the window. font-size scales every "em" below. */
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(100vw,177.78vh);aspect-ratio:16/9;font-size:min(1.85vw,3.29vh);
+  overflow:hidden;box-shadow:0 0 60px #0ff3}
+canvas{width:100%;height:100%;display:block}
+
+/* Full-screen menu panels */
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:.6em;padding:2em;text-align:center;line-height:1.4;
+  background:radial-gradient(#0a1a3acc,#02030ae8)}
+.screen.on{display:flex}
+#menu{background:radial-gradient(#0a1a3a44,#02030acc)}
+#pause,#done{z-index:5}
+.screen p{max-width:36em;font-size:1.05em}
+h1{font-size:4.6em;line-height:.95;letter-spacing:.12em;color:#9ff;
+  text-shadow:0 0 .4em #0ff,0 0 1em #70f;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 .8em #0ff,0 0 2em #c6f;transform:scale(1.04)}}
+h2{font-size:2.2em;color:#9ff;text-shadow:0 0 .5em #0ff}
+.sub{color:#ffd27a;letter-spacing:.3em;margin-bottom:.8em;text-transform:uppercase}
+.by{margin-top:.8em;font-size:.9em;letter-spacing:.35em;color:#ffd27a;opacity:.85}
+label{display:flex;gap:1em;align-items:center;font-size:1.2em}
+input[type=range]{width:14em;accent-color:#3ff}
+
+button{font:inherit;font-size:1.2em;padding:.5em 1.6em;min-width:11em;border:1px solid #5ff8;
+  border-radius:2em;background:#0a2a4acc;color:#dff;cursor:pointer;transition:.2s}
+button:hover{background:#17607acc;box-shadow:0 0 1em #0ff8;transform:scale(1.05)}
+
+/* HUD */
+#hud{display:none;position:absolute;top:.6em;left:.8em;right:.8em;align-items:center;gap:1.2em;
+  font-size:1.05em;text-shadow:0 0 .4em #000;pointer-events:none}
+.playing #hud{display:flex}
+#hud button{pointer-events:auto;min-width:0;padding:.2em .8em;font-size:1em;margin-left:auto}
+#eBar{width:10em;height:.9em;border:1px solid #5ff8;border-radius:1em;overflow:hidden;background:#0008}
+#eFill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#0ff,#a6f)}
+#toast{position:absolute;top:18%;width:100%;text-align:center;font-size:1.6em;color:#ffe9a8;
+  text-shadow:0 0 .5em #000;opacity:0;transition:opacity .5s;pointer-events:none}
+#toast.on{opacity:1}
+
+/* Touch controls */
+#touch{display:none;position:absolute;bottom:1em;left:1em;right:1em;justify-content:space-between}
+#touch div{display:flex;gap:1em}
+#touch button{min-width:0;width:4.2em;height:4.2em;border-radius:50%;padding:0;font-size:1.1em;opacity:.75}
+@media(pointer:coarse){.playing #touch{display:flex}}

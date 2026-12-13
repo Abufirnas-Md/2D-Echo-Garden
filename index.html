@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Echo Garden – The World of Lost Sounds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- #stage keeps a 16:9 shape and scales to any window -->
+<div id="stage">
+  <canvas id="c" width="960" height="540"></canvas>
+
+  <!-- In-game HUD -->
+  <div id="hud">
+    <span id="hW"></span>
+    <span>◆ <b id="hC">0</b></span>
+    <span>♪ <b id="hF">0/3</b></span>
+    <span id="hK">Key –</span>
+    <div id="eBar" title="Echo energy"><i id="eFill"></i></div>
+    <button id="bPause" aria-label="Pause">II</button>
+  </div>
+  <div id="toast"></div>
+
+  <!-- Mobile controls (only shown on touch screens while playing) -->
+  <div id="touch">
+    <div><button id="tL">◀</button><button id="tR">▶</button></div>
+    <div><button id="tE">ECHO</button><button id="tJ">JUMP</button></div>
+  </div>
+
+  <!-- Screens. Every button uses data-a="action"; script.js handles them. -->
+  <div id="menu" class="screen on">
+    <h1>ECHO<br>GARDEN</h1>
+    <p class="sub">The World of Lost Sounds</p>
+    <button data-a="play">Play</button>
+    <button data-a="cont">Continue</button>
+    <button data-a="set">Settings</button>
+    <button data-a="how">How to Play</button>
+    <button data-a="cred">Credits</button>
+    <p class="by">CREATED BY FIRNAS</p>
+  </div>
+
+  <div id="how" class="screen">
+    <h2>How to Play</h2>
+    <p>The forest has lost its sound. Release <b>Echo Pulse</b> to reveal hidden platforms, glowing secrets and a sleeping door.</p>
+    <p><b>A / D / ← →</b> move &nbsp; <b>Space</b> jump (hold = higher) &nbsp; <b>E</b> Echo Pulse &nbsp; <b>Esc</b> pause</p>
+    <p>Collect all 3 <b>♪ sound fragments</b> and the <b>Key</b> (they float on hidden ledges), then pulse near the door.<br>
+    Hidden platforms fade after a few seconds, so move fast. Orange platforms crumble when you stand on them.</p>
+    <p><b>Shadow Wanderers</b> patrol – jump over them. <b>Watchers</b> flash red before a shock-blast – step away. An Echo Pulse stuns every creature for 3 seconds.</p>
+    <button data-a="back">Back</button>
+  </div>
+
+  <div id="set" class="screen">
+    <h2>Settings</h2>
+    <label>Music <input type="range" id="mus" min="0" max="1" step="0.05"></label>
+    <label>Sound effects <input type="range" id="sfx" min="0" max="1" step="0.05"></label>
+    <button data-a="back">Back</button>
+  </div>
+
+  <div id="cred" class="screen">
+    <h2>Credits</h2>
+    <p>ECHO GARDEN – The World of Lost Sounds</p>
+    <p>Game design, art, code and music: <b>FIRNAS</b></p>
+    <p>Built with HTML5 Canvas, CSS3, vanilla JavaScript and the Web Audio API.</p>
+    <button data-a="back">Back</button>
+  </div>
+
+  <div id="pause" class="screen">
+    <h2>Paused</h2>
+    <button data-a="resume">Resume</button>
+    <button data-a="restart">Restart Checkpoint</button>
+    <button data-a="setp">Settings</button>
+    <button data-a="menu">Main Menu</button>
+  </div>
+
+  <div id="done" class="screen">
+    <h2 id="dTitle"></h2>
+    <p id="dStats"></p>
+    <p id="dMsg"></p>
+    <button data-a="next">Next World</button>
+    <button data-a="menu">Main Menu</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
